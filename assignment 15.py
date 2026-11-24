@@ -4,12 +4,12 @@
 
 pattiespack = 0 #declares the variable associated with the number of packs of patties
 bunspack = 0 #declares the variable associated with the number of packs of buns
+hamburgers = 0 #declares the variable associated with the number of hamburgers
 
 def setup(): #changes the size of the canvas at the begining of the program
     
     size(400,300) #changes the size of the canvas
     
-
 def key_pressed(): #when a key that is desired is pressed it increase or decreases either the number of packs of patties or buns
 
     global pattiespack, bunspack #declares the variables in the function so that we can change them
@@ -27,16 +27,20 @@ def key_pressed(): #when a key that is desired is pressed it increase or decreas
     if key == 'o': #if the key pressed is 'o' and the amount of packs of patties is greater than 0 it subtracts 1 from the amount of packs of patties
         if pattiespack > 0:
             pattiespack = pattiespack - 1
-        
-def draw(): #every frame the maximum amount of hamburgers that can be created with the variable packs of patties and buns is calculated and displayed to the user
+            
+def make_hamburgers():
     
-    hamburgers = 0 #declares a variable for how many hamburgers we can make
+    global hamburgers #declares the variable for how many hamburgers we can make in the function so that we can edit it
     
     if pattiespack * 8 > bunspack * 12: #if the amount of patties is bigger than the amount of buns the max hamburgers = the amount of buns
         hamburgers = bunspack * 12
         
     if bunspack * 12 >= pattiespack * 8: #if the amount of buns is bigger than or equal to the amount of patties the max hamburgers = the amount of patties
         hamburgers = pattiespack * 8
+        
+def draw(): #every frame the maximum amount of hamburgers that can be created with the variable packs of patties and buns is calculated and displayed to the user
+    
+    make_hamburgers() #sets the hamburgers variable to the maximum amount that can be created
     
     background(0) #clear the last frame by setting the background to black
     
