@@ -40,13 +40,13 @@ def draw(): #every frame the maximum amount of hamburgers that can be created wi
     
     background(0) #clear the last frame by setting the background to black
     
-    text("Pack(s) of patties:", 80, 100)
-    text("Pack(s) of buns:", 80, 120)
-    text("Hamburgers made:", 80, 140)
+    text("Pack(s) of patties:", 80, 100) #displays a label for he amount of packs of patties
+    text("Pack(s) of buns:", 80, 120) #displays a label for he amount of packs of buns
+    text("Hamburgers made:", 80, 140) #displays a label for he amount of hamburgers you can make
     
-    text(pattiespack, 200, 100)
-    text(bunspack, 200, 120)
-    text(hamburgers, 200, 140)
+    text(pattiespack, 200, 100) #displays the amount of packs of patties next to its label
+    text(bunspack, 200, 120) #displays the amount of packs of buns next to its label
+    text(hamburgers, 200, 140) #displays the amount of hamburgers next to its label
     
     
     
