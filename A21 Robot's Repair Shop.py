@@ -11,10 +11,28 @@ def setup():
     background(0)
     
 def draw():
+    background(0)
+    cost = 0
     for i in range(len(order)):
-        background(0)
-        text(order[i],200, 20 + (i * 10))
+        fill(255)
+        
+        
+        
+        if order[i] == "Hand":
+            cost += price[0]
+            
+        elif order[i] == "Foot":
+            cost += price[1]
 
+        elif order[i] == "Ear":
+            cost += price[2]
+            
+        elif order[i] == "Button":
+            cost += price[3]
+            
+        text(cost,100,100)
+        text(order[i],200, 20 + (i * 20))
+            
 def key_pressed():
     global order
     
@@ -35,6 +53,7 @@ def key_pressed():
         
         
     if key == 'u':
-        del order[len(order)-1]
+        if len(order) > 0:
+            del order[-1]
         
         
