@@ -9,14 +9,16 @@ order = []
 def setup():
     size(500,500)
     background(0)
+    fill(255)
+    
     
 def draw():
     background(0)
     cost = 0
+    
     for i in range(len(order)):
-        fill(255)
         
-        
+        text(order[i],300, 100 + (i * 20))
         
         if order[i] == "Hand":
             cost += price[0]
@@ -30,9 +32,20 @@ def draw():
         elif order[i] == "Button":
             cost += price[3]
             
-        text(cost,100,100)
-        text(order[i],200, 20 + (i * 20))
-            
+    
+    
+    text_size(25)
+    text("Menu",75,50)
+    text("Your Order",300,50)
+    
+    text_size(15)
+    text("Hand: " + str(price[0]), 75, 100)
+    text("Foot: " + str(price[1]), 75, 120)
+    text("Ear: " + str(price[2]), 75, 140)
+    text("Button: " + str(price[3]), 75, 160)
+    text("Cost: $" + str(cost),400,450)
+    
+    
 def key_pressed():
     global order
     
