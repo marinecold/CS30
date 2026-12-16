@@ -30,12 +30,11 @@ def draw(): #draws the text on the screen and calculates the cost of the order
     text("Menu",75,50)
     text("Your Order",300,50)
     
-    text_size(15) #draws all of the menu items with pricing under the menu header + the cost of all items on the order together
-    text("Hand: " + str(price[0]), 75, 100)
-    text("Foot: " + str(price[1]), 75, 120)
-    text("Ear: " + str(price[2]), 75, 140)
-    text("Button: " + str(price[3]), 75, 160)
-    text("Cost: $" + str(cost),400,450)
+    text_size(15)
+    for i in range(len(menu)):#draws all of the menu items with pricing under the menu header
+        text(str(menu[i]) + ": $" +str(price[i]),75,100 + (i * 20))
+     
+    text("Cost: $" + str(cost),400,450) #displays the cost of all items on the order together
     
     
 def key_pressed(): #adds a body part based on what key you press, deletes the last body part from your order if you press 'u'
